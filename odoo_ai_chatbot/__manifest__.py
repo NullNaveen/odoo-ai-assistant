@@ -1,6 +1,6 @@
 {
     'name': 'AI Assistant',
-    'version': '19.0.3.1.0',
+    'version': '19.0.3.2.0',
     'category': 'Productivity',
     'summary': 'In-app AI assistant that reads, totals and edits your Odoo data — on your own LLM, with a confirmation gate.',
     'description': """
@@ -15,7 +15,7 @@ post / validate / cancel).
 
 Safe by design
 --------------
-Every update, delete, translate and workflow action is PROPOSED first and only runs after the
+Every create, update, delete, translate and workflow action is PROPOSED first and only runs after the
 user explicitly confirms — the gate is enforced in code, not just the prompt. The assistant
 always acts as the logged-in user, so Odoo's own access rights and record rules apply on top:
 it can never do anything the user could not do by hand.

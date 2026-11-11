@@ -16,6 +16,12 @@ class AIChatSession(models.Model):
     message_ids = fields.One2many('ai.chat.message', 'session_id', string="Messages")
     summary = fields.Text(string="Conversation Summary", default="")
 
+    def unlink(self):
+        # CSV exports are attached to the conversation; they go with it.
+        self.env['ir.attachment'].sudo().search(
+            [('res_model', '=', self._name), ('res_id', 'in', self.ids)]).unlink()
+        return super().unlink()
+
     # ------------------------------------------------------------------
     # Titles
     # ------------------------------------------------------------------

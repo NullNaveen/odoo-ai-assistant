@@ -12,6 +12,7 @@ class AIPendingAction(models.Model):
     user_id = fields.Many2one('res.users', required=True, default=lambda self: self.env.user, index=True)
 
     action_type = fields.Selection([
+        ('create', 'Create'),
         ('update', 'Update'),
         ('delete', 'Delete'),
         ('translate', 'Update Translations'),

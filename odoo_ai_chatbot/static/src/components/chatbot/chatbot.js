@@ -37,6 +37,7 @@ export class AIChatbot extends Component {
     setup() {
         this.orm = useService("orm");
         this.messagesContainerRef = useRef("messagesContainer");
+        this._msgSeq = 0;
 
         const prefs = this._loadPrefs();
         this.state = useState({
@@ -192,6 +193,9 @@ export class AIChatbot extends Component {
 
     async selectSession(id) {
         if (this.state.renamingId === id) return;      // a rename in progress owns the row
+        // While a reply is on its way it belongs to the open conversation; switching now would
+        // drop it into whichever conversation is open when it arrives.
+        if (this.state.isLoading) return;
         try {
             const data = await this.orm.call("ai.chat.session", "get_session_messages", [id]);
             if (!data?.session_id) return;
@@ -361,11 +365,14 @@ export class AIChatbot extends Component {
      * Live messages are used verbatim: they are exactly what the user typed.
      */
     _toMessage(role, content, fromHistory = false) {
-        if (role !== "user") return { role, content: markup(content) };
-        if (!fromHistory) return { role, content };
+        // A unique key per message (see the t-foreach in the template): rows are replaced, never
+        // re-patched, so the DOM moves made by _decorateRichBlocks cannot confuse Owl.
+        const key = ++this._msgSeq;
+        if (role !== "user") return { key, role, content: markup(content) };
+        if (!fromHistory) return { key, role, content };
         const el = document.createElement("div");
         el.innerHTML = content ?? "";
-        return { role, content: (el.textContent || "").trim() };
+        return { key, role, content: (el.textContent || "").trim() };
     }
 
     /**
@@ -515,6 +522,7 @@ export class AIChatbot extends Component {
         if (!this.state.inputValue.trim() || this.state.isLoading) return;
 
         const userMessage = this.state.inputValue;
+        const sentInSession = this.state.sessionId;
         this.state.messages.push(this._toMessage("user", userMessage));
         this.state.inputValue = "";
         this.state.isLoading = true;
@@ -526,6 +534,9 @@ export class AIChatbot extends Component {
                 userMessage,
                 this._uiContext(),
             ]);
+            // The user moved to another conversation meanwhile (new chat / delete): the reply is
+            // saved server-side in its own conversation, so just don't paint it into this one.
+            if (this.state.sessionId !== sentInSession) return;
             if (response?.session_id) {
                 this.state.sessionId = response.session_id;
             }

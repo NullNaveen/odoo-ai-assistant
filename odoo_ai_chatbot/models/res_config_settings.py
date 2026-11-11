@@ -16,7 +16,7 @@ SYSTEM_PROMPT_PARAM = 'odoo_ai_chatbot.ai_system_prompt'
 # Offered before "Refresh models" has ever run, so the picker is never empty.
 FALLBACK_MODELS = {
     'openai': ['gpt-6.1-sol', 'gpt-6-sol', 'gpt-6-luna', 'gpt-6-astra', 'gpt-5.6-luna'],
-    'anthropic': ['claude-sonnet-5', 'claude-opus-5'],
+    'anthropic': ['claude-sonnet-5-5', 'claude-opus-5-5', 'claude-haiku-5-5'],
     'ollama': ['qwen3:latest'],
     'openai_compatible': [],
     'bedrock': [],
@@ -69,7 +69,7 @@ class ResConfigSettings(models.TransientModel):
 
     # Unified settings — one API key, one model, one optional base URL, used by every provider.
     ai_api_key = fields.Char(
-        "API Key", password=True, config_parameter='odoo_ai_chatbot.ai_api_key',
+        "API Key", config_parameter='odoo_ai_chatbot.ai_api_key',
         help="Your provider API key. Optional for a local Ollama server; not used by Bedrock.")
     # Deliberately a Char, not a Selection: an id the provider does not list (a
     # fine-tune, a brand-new release) must still be typeable, and a Selection
@@ -94,8 +94,8 @@ class ResConfigSettings(models.TransientModel):
              "Leave blank to use OpenAI/Anthropic defaults.")
 
     # Amazon Bedrock uses AWS credentials instead of an API key.
-    bedrock_aws_access_key = fields.Char("AWS Access Key", password=True, config_parameter='odoo_ai_chatbot.bedrock_aws_access_key')
-    bedrock_aws_secret_key = fields.Char("AWS Secret Key", password=True, config_parameter='odoo_ai_chatbot.bedrock_aws_secret_key')
+    bedrock_aws_access_key = fields.Char("AWS Access Key", config_parameter='odoo_ai_chatbot.bedrock_aws_access_key')
+    bedrock_aws_secret_key = fields.Char("AWS Secret Key", config_parameter='odoo_ai_chatbot.bedrock_aws_secret_key')
     bedrock_region = fields.Char("AWS Region", default="us-east-1", config_parameter='odoo_ai_chatbot.bedrock_region')
 
     ai_system_prompt = fields.Text(
@@ -125,19 +125,24 @@ class ResConfigSettings(models.TransientModel):
         provider = icp.get_param('odoo_ai_chatbot.ai_provider') or 'ollama'
         option = False
         if name:
-            Option = self.env['ai.model.option'].sudo()
-            option = Option.search([('provider', '=', provider), ('name', '=', name)], limit=1)
-            if not option:
-                # Configured by hand or delisted upstream — list it so the
-                # picker reflects what is actually in use.
-                option = Option.create({'name': name, 'provider': provider})
+            # Read only: opening Settings must not write. set_values() lists a hand-typed
+            # model when it is saved, so the picker finds it here afterwards.
+            option = self.env['ai.model.option'].sudo().search(
+                [('provider', '=', provider), ('name', '=', name)], limit=1)
         res['ai_model_id'] = option.id if option else False
         return res
 
     def set_values(self):
         super().set_values()
-        self.env['ir.config_parameter'].sudo().set_param(
-            SYSTEM_PROMPT_PARAM, self.ai_system_prompt or '')
+        icp = self.env['ir.config_parameter'].sudo()
+        icp.set_param(SYSTEM_PROMPT_PARAM, self.ai_system_prompt or '')
+        name = (self.ai_model or '').strip()
+        provider = self.ai_provider or 'ollama'
+        if name:
+            Option = self.env['ai.model.option'].sudo()
+            if not Option.search_count([('provider', '=', provider), ('name', '=', name)]):
+                # Configured by hand or delisted upstream: list it so the picker shows what is in use.
+                Option.create({'name': name, 'provider': provider})
 
     # ------------------------------------------------------------------
     # Model picker

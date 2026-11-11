@@ -195,7 +195,11 @@
                         </ul>
                     </div>
 
-                    <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                    <!-- Keyed by a unique id, not the index: _decorateRichBlocks moves the reply's
+                         tables/code blocks into a Copy wrapper, so Owl must never patch an old reply's
+                         HTML in place (switching conversations reused rows by index and crashed with
+                         "removeChild: The node to be removed is not a child of this node"). -->
+                    <t t-foreach="state.messages" t-as="msg" t-key="msg.key">
                         <div t-attf-class="o_aichat_row {{ msg.role === 'user' ? 'is-user' : 'is-ai' }}">
                             <div t-if="msg.role === 'assistant'" class="o_aichat_avatar" aria-hidden="true">
                                 <i class="fa fa-magic"/>
