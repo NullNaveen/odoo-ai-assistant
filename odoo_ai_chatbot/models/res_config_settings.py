@@ -75,7 +75,7 @@ class ResConfigSettings(models.TransientModel):
     # fine-tune, a brand-new release) must still be typeable, and a Selection
     # blanks — then silently wipes on Save — any value missing from its options.
     ai_model = fields.Char(
-        "Model", config_parameter='odoo_ai_chatbot.ai_model',
+        "Model ID", config_parameter='odoo_ai_chatbot.ai_model',
         help="The model id sent to the provider. Pick one from the list, or type any id. "
              "A tool-calling capable model is required.")
     # The picker. A Many2one domain is evaluated client-side against the field
