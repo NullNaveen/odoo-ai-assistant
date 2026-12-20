@@ -1,0 +1,1100 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* odoo_ai_chatbot
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 20.0-20261203\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-17 14:54+0000\n"
+"PO-Revision-Date: 2026-12-17 14:54+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#. module: odoo_ai_chatbot
+#: model:ir.module.module,description:base.module_odoo_ai_chatbot
+msgid ""
+"\n"
+"AI Assistant for Odoo\n"
+"=====================\n"
+"\n"
+"An agentic assistant docked in the Odoo backend. It answers questions from your live\n"
+"database in plain language and can act on it through a set of guarded tools — read, count,\n"
+"aggregate (SUM/AVG/…), look up records, read chatter, check stock, render PDFs, export CSV,\n"
+"schedule activities, create, update, translate, delete and run workflow buttons (confirm /\n"
+"post / validate / cancel).\n"
+"\n"
+"Safe by design\n"
+"--------------\n"
+"Every update, delete, translate and workflow action is PROPOSED first and only runs after the\n"
+"user explicitly confirms — the gate is enforced in code, not just the prompt. The assistant\n"
+"always acts as the logged-in user, so Odoo's own access rights and record rules apply on top:\n"
+"it can never do anything the user could not do by hand.\n"
+"\n"
+"Your choice of AI, including fully local\n"
+"----------------------------------------\n"
+"Works with OpenAI, Anthropic (Claude), any OpenAI-compatible endpoint,\n"
+"Amazon Bedrock, or a fully local / self-hosted server (Ollama, LM Studio, MLX) — so your\n"
+"data can stay on your own infrastructure.\n"
+"\n"
+"For Odoo 20 Community. Read-only by default. Changes need explicit approval in the panel.\n"
+"\n"
+"Based on the original \"AI Chatbot\" by Tarang Kushwaha (LGPL-3).\n"
+msgstr ""
+"\n"
+"KI-Assistent für Odoo 20 Community. Fragen zu Odoo-Daten stellen, Datensätze suchen und Berichte abrufen. Änderungen sind standardmäßig deaktiviert und erfordern nach der Aktivierung eine ausdrückliche Bestätigung.\n"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "A"
+msgstr "A"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model,name:odoo_ai_chatbot.model_ai_pending_action
+msgid "AI Agent action awaiting explicit user confirmation"
+msgstr "KI-Aktion zur Bestätigung"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+#: model:ir.module.module,shortdesc:base.module_odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "AI Assistant"
+msgstr "KI-Assistent"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model,name:odoo_ai_chatbot.model_ai_chat_message
+msgid "AI Chat Message"
+msgstr "KI-Chatnachricht"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model,name:odoo_ai_chatbot.model_ai_chat_session
+msgid "AI Chat Session"
+msgstr "KI-Unterhaltung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.actions.act_window,name:odoo_ai_chatbot.action_ai_chat_session
+msgid "AI Chat Sessions"
+msgstr "KI-Unterhaltungen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.ui.menu,name:odoo_ai_chatbot.menu_ai_chatbot_root
+msgid "AI Chatbot"
+msgstr "KI-Chat"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model,name:odoo_ai_chatbot.model_ai_chatbot_agent
+msgid "AI Chatbot Core logic"
+msgstr "KI-Chatbot"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_provider
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "AI Provider"
+msgstr "KI-Anbieter"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/provider.py:0
+msgid "AI provider returned HTTP %s. Check endpoint, model and credentials."
+msgstr ""
+"Der KI-Anbieter meldet HTTP %s. Bitte Endpunkt, Modell und Zugangsdaten "
+"prüfen."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/provider.py:0
+msgid "AI provider unavailable. Check the endpoint and network connection."
+msgstr ""
+"KI-Anbieter nicht erreichbar. Bitte Endpunkt und Netzwerkverbindung prüfen."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_api_key
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "API Key"
+msgstr "API-Schlüssel"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__bedrock_aws_access_key
+msgid "AWS Access Key"
+msgstr "AWS-Zugriffsschlüssel"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__bedrock_region
+msgid "AWS Region"
+msgstr "AWS-Region"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__bedrock_aws_secret_key
+msgid "AWS Secret Key"
+msgstr "Geheimer AWS-Schlüssel"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "AWS credentials for the Bedrock provider."
+msgstr "AWS-Zugangsdaten für Bedrock."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Access Key"
+msgstr "Zugriffsschlüssel"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__action_type
+msgid "Action Type"
+msgstr "Art der Aktion"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid ""
+"Advanced — override the assistant's built-in instructions. Leave blank to "
+"use the default."
+msgstr ""
+"Hier können Sie die Anweisungen für den Assistenten anpassen. Leer lassen, "
+"um die Standardvorgaben zu verwenden."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,help:odoo_ai_chatbot.field_res_config_settings__ai_system_prompt
+msgid ""
+"Advanced: override the assistant's built-in instructions. Leave blank to use"
+" the default."
+msgstr ""
+"Hier können Sie die Anweisungen für den Assistenten anpassen. Leer lassen, "
+"um die Standardvorgaben zu verwenden."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_allow_changes
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Allow changes after confirmation"
+msgstr "Änderungen nach Bestätigung erlauben"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_provider__bedrock
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Amazon Bedrock"
+msgstr "Amazon Bedrock"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/provider.py:0
+msgid "Amazon Bedrock requires the optional boto3 package."
+msgstr "Amazon Bedrock benötigt das optionale Paket boto3."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_provider__anthropic
+msgid "Anthropic (Claude)"
+msgstr "Anthropic (Claude)"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Appearance"
+msgstr "Darstellung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__arguments
+msgid "Arguments"
+msgstr "Argumente"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Ask about this database."
+msgstr "Stellen Sie eine Frage zu dieser Datenbank."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Ask about this database…"
+msgstr "Frage zu dieser Datenbank stellen…"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_chat_message__role__assistant
+msgid "Assistant"
+msgstr "Assistent"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Assistant settings"
+msgstr "Einstellungen des Assistenten"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_base_url
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Base URL"
+msgstr "Basis-URL"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__state__cancelled
+msgid "Cancelled"
+msgstr "Abgebrochen"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Changes are not allowed."
+msgstr "Änderungen sind nicht erlaubt."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Check the fields and use workflow actions for state changes."
+msgstr ""
+"Bitte die Felder prüfen und den Status über die entsprechende Aktion ändern."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Close"
+msgstr "Schließen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Code"
+msgstr "Code"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__company_id
+msgid "Company"
+msgstr "Unternehmen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model,name:odoo_ai_chatbot.model_res_config_settings
+msgid "Config Settings"
+msgstr "Einstellungen"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/provider.py:0
+msgid "Configure a model and endpoint under Settings → AI Assistant."
+msgstr ""
+"Bitte unter Einstellungen → KI-Assistent ein Modell und einen Endpunkt "
+"festlegen."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/provider.py:0
+msgid "Configure an API key under Settings → AI Assistant."
+msgstr ""
+"Bitte unter Einstellungen → KI-Assistent einen API-Schlüssel hinterlegen."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__state__confirmed
+msgid "Confirmed"
+msgstr "Bestätigt"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Confirmed for %s record(s) of %s."
+msgstr "Für %s Datensätze von %s bestätigt."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Connection"
+msgstr "Verbindung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__content
+msgid "Content"
+msgstr "Inhalt"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__summary
+msgid "Conversation Summary"
+msgstr "Zusammenfassung"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Conversations"
+msgstr "Unterhaltungen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Copied"
+msgstr "Kopiert"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Copy"
+msgstr "Kopieren"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Copy message"
+msgstr "Nachricht kopieren"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Could not process this proposal."
+msgstr "Dieser Vorschlag konnte nicht verarbeitet werden."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__create
+msgid "Create"
+msgstr "Anlegen"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Created %s (ID %s)."
+msgstr "%s angelegt (ID %s)."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__create_uid
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__create_uid
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__create_uid
+msgid "Created by"
+msgstr "Erstellt von"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__create_date
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__create_date
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__create_date
+msgid "Created on"
+msgstr "Erstellt am"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_header_icon_color__dark
+msgid "Dark"
+msgstr "Dunkel"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Decline"
+msgstr "Ablehnen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__delete
+msgid "Delete"
+msgstr "Löschen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__display_name
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__display_name
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chatbot_agent__display_name
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__display_name
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr "Anzeigename"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "Enter a message."
+msgstr "Bitte eine Nachricht eingeben."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Enter sends message"
+msgstr "Mit Eingabetaste senden"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Execute"
+msgstr "Ausführen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__state__expired
+msgid "Expired"
+msgstr "Abgelaufen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Group companies by country"
+msgstr "Gruppiere Unternehmen nach Land"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "How many contacts do we have?"
+msgstr "Wie viele Kontakte haben wir?"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chatbot_agent__id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__id
+msgid "ID"
+msgstr "ID"
+
+#. module: odoo_ai_chatbot
+#: model:ir.module.module,summary:base.module_odoo_ai_chatbot
+msgid ""
+"In-app AI assistant that reads, totals and edits your Odoo data — on your "
+"own LLM, with a confirmation gate."
+msgstr ""
+"KI-Assistent für Abfragen, Auswertungen und bestätigte Änderungen in Odoo"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Invalid decision."
+msgstr "Ungültige Entscheidung."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__is_summarized
+msgid "Is Summarized"
+msgstr "Zusammengefasst"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Large"
+msgstr "Groß"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__write_uid
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__write_uid
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__write_uid
+msgid "Last Updated by"
+msgstr "Zuletzt aktualisiert von"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__write_date
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__write_date
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__write_date
+msgid "Last Updated on"
+msgstr "Zuletzt aktualisiert am"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Leave blank to use the built-in instructions."
+msgstr "Leer lassen, um die Standardvorgaben zu verwenden."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Lets the assistant see which page or record you're on."
+msgstr ""
+"Der Assistent erhält Angaben zur offenen Seite oder zum aktuellen Datensatz."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Light"
+msgstr "Hell"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Loading…"
+msgstr "Wird geladen…"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Medium"
+msgstr "Mittel"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Message"
+msgstr "Nachricht"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__message_ids
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.view_ai_chat_session_form
+msgid "Messages"
+msgstr "Nachrichten"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_model
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Model"
+msgstr "Modell"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Model ID"
+msgstr "Modell-ID"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__model_name
+msgid "Model Name"
+msgstr "Modellname"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Model, key and endpoint for the selected provider."
+msgstr "Modell, Schlüssel und Endpunkt für den gewählten Anbieter."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "New conversation"
+msgstr "Neue Unterhaltung"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "No conversations match."
+msgstr "Keine passenden Unterhaltungen."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "No conversations yet."
+msgstr "Noch keine Unterhaltungen."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_provider__ollama
+msgid "Ollama (local)"
+msgstr "Ollama (lokal)"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,help:odoo_ai_chatbot.field_res_config_settings__ai_base_url
+msgid ""
+"Ollama server URL (e.g. http://localhost:11434), or the endpoint for an "
+"OpenAI-compatible provider (Groq, OpenRouter, Together, vLLM, LM Studio, …)."
+" Leave blank to use OpenAI/Anthropic defaults."
+msgstr ""
+"Adresse des Ollama-Servers oder eines OpenAI-kompatiblen Anbieters. Für "
+"OpenAI und Anthropic leer lassen."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_provider__openai
+msgid "OpenAI"
+msgstr "OpenAI"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_provider__openai_compatible
+msgid "OpenAI-compatible endpoint"
+msgstr "OpenAI-kompatibler Endpunkt"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Optional for a local Ollama server"
+msgstr "Optional für einen lokalen Ollama-Server"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__state__pending
+msgid "Pending"
+msgstr "Ausstehend"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__preview
+msgid "Preview"
+msgstr "Vorschau"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Proposal declined. No changes were made."
+msgstr "Vorschlag abgelehnt. Es wurde nichts geändert."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Proposal expired. No changes were made."
+msgstr "Vorschlag abgelaufen. Es wurde nichts geändert."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Provider"
+msgstr "Anbieter"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__record_ids
+msgid "Record"
+msgstr "Datensatz"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Records, counts, and changes — in plain language."
+msgstr "Datensätze abfragen, zählen und ändern."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Region"
+msgstr "Region"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Rename"
+msgstr "Umbenennen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Request failed. Please try again."
+msgstr "Anfrage fehlgeschlagen. Bitte erneut versuchen."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Reset size"
+msgstr "Größe zurücksetzen"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "Review the proposed change below. Nothing has been changed yet."
+msgstr ""
+"Bitte prüfen Sie den folgenden Vorschlag. Es wurde noch nichts geändert."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__role
+msgid "Role"
+msgstr "Rolle"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__method
+msgid "Run action"
+msgstr "Aktion ausführen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__activity
+msgid "Schedule activity"
+msgstr "Aktivität planen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Search conversations"
+msgstr "Unterhaltungen suchen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Search conversations…"
+msgstr "Unterhaltungen suchen…"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Secret Key"
+msgstr "Geheimer Schlüssel"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "Select between 1 and %s records."
+msgstr "Bitte zwischen 1 und %s Datensätze auswählen."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Send"
+msgstr "Senden"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_message__session_id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__session_id
+msgid "Session"
+msgstr "Unterhaltung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__name
+msgid "Session Name"
+msgstr "Name der Unterhaltung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.ui.menu,name:odoo_ai_chatbot.menu_ai_chat_sessions
+msgid "Sessions"
+msgstr "Unterhaltungen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Settings"
+msgstr "Einstellungen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Share screen context"
+msgstr "Seitenkontext teilen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Show the five most recent contacts"
+msgstr "Zeige die fünf neuesten Kontakte"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Small"
+msgstr "Klein"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__state
+msgid "State"
+msgstr "Status"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_chat_message__role__system
+msgid "System"
+msgstr "System"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "System Prompt"
+msgstr "Systemanweisung"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_system_prompt
+msgid "System Prompt (optional)"
+msgstr "Systemanweisung (optional)"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Table"
+msgstr "Tabelle"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Text size"
+msgstr "Textgröße"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "The AI provider returned an invalid response."
+msgstr "Der KI-Anbieter hat eine ungültige Antwort zurückgegeben."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "The AI provider returned no text."
+msgstr "Der KI-Anbieter hat keinen Text zurückgegeben."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "The assistant is available only to internal users."
+msgstr "Der Assistent ist nur für interne Benutzer verfügbar."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "The selection changed. Request a new proposal."
+msgstr "Die Auswahl hat sich geändert. Bitte einen neuen Vorschlag anfordern."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+msgid "The tool limit was reached. Please narrow your request."
+msgstr ""
+"Die maximale Anzahl an Aufrufen ist erreicht. Bitte die Anfrage eingrenzen."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Theme"
+msgstr "Design"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Thinking"
+msgstr "Antwort wird erstellt"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "This action needs a wizard. Complete it in Odoo."
+msgstr "Diese Aktion benötigt einen Dialog. Bitte direkt in Odoo ausführen."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "This conversation is private."
+msgstr "Diese Unterhaltung ist privat."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "This proposal was already processed."
+msgstr "Dieser Vorschlag wurde bereits bearbeitet."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/ai_pending_actions.py:0
+msgid "This workflow is not available."
+msgstr "Dieser Vorgang ist nicht verfügbar."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__translate
+msgid "Translate"
+msgstr "Übersetzen"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_pending_action__action_type__update
+msgid "Update"
+msgstr "Aktualisieren"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,help:odoo_ai_chatbot.field_res_config_settings__ai_model
+msgid ""
+"Use a model from your provider, or an Ollama model such as qwen3:latest. A "
+"tool-calling capable model is required."
+msgstr ""
+"Verwenden Sie ein Modell, das Werkzeugaufrufe unterstützt, zum Beispiel "
+"qwen3:latest für Ollama."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_chat_session__user_id
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_ai_pending_action__user_id
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__ai_chat_message__role__user
+msgid "User"
+msgstr "Benutzer"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid ""
+"Users must approve each proposed change in the chat. Leave off for read-only"
+" access including PDF and CSV downloads."
+msgstr ""
+"Jede Änderung muss im Chat bestätigt werden. Deaktiviert sind nur Abfragen "
+"und PDF- oder CSV-Downloads möglich."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Which AI backend the assistant talks to."
+msgstr "Legt fest, welchen Dienst der Assistent verwendet."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,help:odoo_ai_chatbot.field_res_config_settings__ai_api_key
+msgid ""
+"Your provider API key. Optional for a local Ollama server; not used by "
+"Bedrock."
+msgstr ""
+"API-Schlüssel des Anbieters. Für lokales Ollama optional. Wird für Bedrock "
+"nicht verwendet."
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "e.g. anthropic.claude-3-5-sonnet-20240620-v1:0"
+msgstr "z. B. anthropic.claude-3-5-sonnet-20240620-v1:0"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "e.g. gpt-4o-mini / claude-3-5-sonnet-latest / qwen3:latest"
+msgstr "z. B. gpt-4o-mini / claude-3-5-sonnet-latest / qwen3:latest"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "http://localhost:11434 (Ollama) or your endpoint URL"
+msgstr "http://localhost:11434 (Ollama) oder die URL Ihres Endpunkts"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "msg"
+msgstr "Nachr."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "now"
+msgstr "jetzt"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Restore"
+msgstr "Wiederherstellen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Maximize"
+msgstr "Maximieren"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Shift+Enter for a new line."
+msgstr "Umschalt+Eingabe für eine neue Zeile."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Ctrl/⌘+Enter to send."
+msgstr "Strg/⌘+Eingabe zum Senden."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Attach up to three files per message."
+msgstr "Hängen Sie bis zu drei Dateien pro Nachricht an."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid "Invalid attachment. Please select the file again."
+msgstr "Ungültiger Anhang. Bitte wählen Sie die Datei erneut aus."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid ""
+"Supported formats are PDF, DOCX, XLSX, CSV, TXT, MD, JPG, JPEG and PNG."
+msgstr ""
+"Unterstützte Formate sind PDF, DOCX, XLSX, CSV, TXT, MD, JPG, JPEG und PNG."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Each file must be at most 8 MB, with 12 MB total per message."
+msgstr "Maximal 8 MB pro Datei und insgesamt 12 MB pro Nachricht."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid "Reading %s took too long. Try a smaller document."
+msgstr ""
+"Das Lesen von %s dauerte zu lange. Versuchen Sie es mit einem kleineren "
+"Dokument."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid "%s contains no readable text. Try a clearer scan."
+msgstr "%s enthält keinen lesbaren Text. Versuchen Sie es mit einem besser lesbaren Scan."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid ""
+"OCR is unavailable for %s. Contact your administrator or upload a document "
+"with readable text."
+msgstr ""
+"Für %s ist keine Texterkennung verfügbar. Wenden Sie sich an Ihre "
+"Administration oder laden Sie ein Dokument mit lesbarem Text hoch."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid "%s has too much content. Upload an excerpt."
+msgstr "%s enthält zu viel Text. Laden Sie einen Auszug hoch."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid ""
+"Could not read %s. Check its format and remove any password protection."
+msgstr ""
+"%s konnte nicht gelesen werden. Prüfen Sie das Format und entfernen Sie "
+"einen etwaigen Passwortschutz."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid ""
+"The attachments contain too much text together. Upload a shorter selection."
+msgstr ""
+"Die Anhänge enthalten insgesamt zu viel Text. Laden Sie eine kürzere Auswahl"
+" hoch."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/models/ai_agent.py:0
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Summarize the attached documents."
+msgstr "Fasse die angehängten Dokumente zusammen."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.js:0
+msgid "Could not read the file. Please select it again."
+msgstr ""
+"Die Datei konnte nicht gelesen werden. Bitte wählen Sie sie erneut aus."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Remove file"
+msgstr "Datei entfernen"
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Sending shares the extracted text with your AI provider."
+msgstr "Beim Senden erhält Ihr KI-Anbieter den ausgelesenen Text."
+
+#. module: odoo_ai_chatbot
+#. odoo-javascript
+#: code:addons/odoo_ai_chatbot/static/src/components/chatbot/chatbot.xml:0
+msgid "Attach documents"
+msgstr "Dokumente anhängen"
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid ""
+"%s is too large to read. Try a smaller image or crop it to the document."
+msgstr ""
+"%s ist zu groß. Verwenden Sie ein kleineres Bild oder schneiden Sie es auf "
+"das Dokument zu."
+
+#. module: odoo_ai_chatbot
+#. odoo-python
+#: code:addons/odoo_ai_chatbot/models/chat_documents.py:0
+msgid ""
+"Could not read %s. Upload a valid still image in JPG, JPEG or PNG format."
+msgstr ""
+"%s konnte nicht gelesen werden. Laden Sie ein gültiges Einzelbild im Format "
+"JPG, JPEG oder PNG hoch."
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields,field_description:odoo_ai_chatbot.field_res_config_settings__ai_header_icon_color
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid "Header icon color"
+msgstr "Symbolfarbe in der Kopfleiste"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_header_icon_color__theme
+msgid "Theme color"
+msgstr "Farbe des Themes"
+
+#. module: odoo_ai_chatbot
+#: model:ir.model.fields.selection,name:odoo_ai_chatbot.selection__res_config_settings__ai_header_icon_color__white
+msgid "White"
+msgstr "Weiß"
+
+#. module: odoo_ai_chatbot
+#: model_terms:ir.ui.view,arch_db:odoo_ai_chatbot.res_config_settings_view_form
+msgid ""
+"Use the theme color, or choose white for a dark header and dark for a light "
+"header. Reload Odoo after saving."
+msgstr ""
+"Verwenden Sie die Farbe des Themes, Weiß für eine dunkle Kopfleiste oder "
+"Dunkel für eine helle Kopfleiste. Laden Sie Odoo nach dem Speichern neu."

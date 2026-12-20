@@ -1,6 +1,6 @@
 {
     'name': 'AI Assistant',
-    'version': '19.0.2.6.1',
+    'version': '20.0.1.4.0',
     'category': 'Productivity',
     'summary': 'In-app AI assistant that reads, totals and edits your Odoo data — on your own LLM, with a confirmation gate.',
     'description': """
@@ -26,19 +26,18 @@ Works with OpenAI, Anthropic (Claude), any OpenAI-compatible endpoint,
 Amazon Bedrock, or a fully local / self-hosted server (Ollama, LM Studio, MLX) — so your
 data can stay on your own infrastructure.
 
-Runs on Odoo 19 — Community or Enterprise.
+For Odoo 20 Community. Read-only by default. Changes need explicit approval in the panel.
 
 Based on the original "AI Chatbot" by Tarang Kushwaha (LGPL-3).
     """,
     'author': 'NullNaveen',
-    'website': 'https://github.com/NullNaveen/odoo-ai-assistant',
+    'website': 'https://github.com/DenisHoppe/odoo-ai-assistant',
     'external_dependencies': {
-        'python': ['langchain', 'langchain-community', 'langchain-ollama', 'langgraph', 'bleach', 'markdown'],
+        'python': ['requests', 'pypdf', 'openpyxl', 'defusedxml'],
     },
     'depends': ['base', 'web'],
     'data': [
-        'security/ir.model.access.csv',
-        'security/security.xml',
+        'security/ir.access.csv',
         'views/res_config_settings_views.xml',
         'views/ai_chat_views.xml',
     ],

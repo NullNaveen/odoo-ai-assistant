@@ -15,25 +15,26 @@
       Preserved from every prior version: RPC contract, markdown pipeline, copy-to-clipboard on
       code/tables, XSS handling on user text, session history, the server-side confirmation gate.
     -->
-    <t t-name="odoo_ai_chatbot.SystrayItem" owl="1">
+    <t t-name="odoo_ai_chatbot.SystrayItem">
         <div class="o_systray_ai_chatbot_item">
             <!-- Systray entry: a magic wand that spins on hover (the classic identity). -->
             <button class="o_aichat_trigger"
-                    t-att-class="state.isOpen ? 'is-open' : ''"
-                    t-on-click="toggleChat"
-                    t-att-aria-expanded="state.isOpen ? 'true' : 'false'"
+                    t-att-class="this.state.isOpen ? 'is-open' : ''"
+                    t-att-data-aic-icon-color="this.state.headerIconColor"
+                    t-on-click="this.toggleChat"
+                    t-att-aria-expanded="this.state.isOpen ? 'true' : 'false'"
                     aria-label="AI Assistant"
                     title="AI Assistant">
-                <i class="fa fa-magic o_aichat_wand" role="img" aria-hidden="true"/>
+                <i data-icon="wand_stars" class="oi o_aichat_wand" role="img" aria-hidden="true"/>
             </button>
 
-            <div t-if="state.isOpen"
+            <div t-if="this.state.isOpen"
                  class="o_aichat_panel"
-                 t-attf-class="{{ state.maximized ? 'is-max' : '' }} {{ state.historyOpen ? 'is-history' : '' }}"
-                 t-att-data-aic-theme="state.theme"
-                 t-att-data-aic-dark="state.dark ? '1' : '0'"
-                 t-att-data-aic-size="state.textSize"
-                 t-att-style="panelStyle">
+                 t-attf-class="{{ this.state.maximized ? 'is-max' : '' }} {{ this.state.historyOpen ? 'is-history' : '' }}"
+                 t-att-data-aic-theme="this.state.theme"
+                 t-att-data-aic-dark="this.state.dark ? '1' : '0'"
+                 t-att-data-aic-size="this.state.textSize"
+                 t-att-style="this.panelStyle">
 
                 <!-- Resize grips. Hidden by CSS when maximized / on mobile. -->
                 <div class="o_aichat_grip o_aichat_grip--top"    t-on-pointerdown="(ev) => this.onGripDown(ev, 'y')"/>
@@ -43,51 +44,51 @@
                 <header class="o_aichat_head">
                     <div class="o_aichat_head__id">
                         <span class="o_aichat_head__mark">
-                            <i t-if="isBubbleTheme" class="fa fa-bolt o_aichat_bolt" aria-hidden="true"/>
+                            <i t-if="this.isBubbleTheme" data-icon="wand_stars" class="oi o_aichat_bolt" aria-hidden="true"/>
                             <t t-else="" t-call="odoo_ai_chatbot.Mark"/>
                         </span>
                         <span class="o_aichat_head__label">AI Assistant</span>
                     </div>
                     <div class="o_aichat_head__tools">
                         <button class="o_aichat_btn o_aichat_histbtn"
-                                t-att-class="state.historyOpen ? 'is-on' : ''"
+                                t-att-class="this.state.historyOpen ? 'is-on' : ''"
                                 title="Conversations" aria-label="Conversations"
-                                t-att-aria-expanded="state.historyOpen ? 'true' : 'false'"
-                                t-on-click="toggleHistory">
-                            <i class="fa fa-history" aria-hidden="true"/>
+                                t-att-aria-expanded="this.state.historyOpen ? 'true' : 'false'"
+                                t-on-click="this.toggleHistory">
+                            <i data-icon="history" class="oi" aria-hidden="true"/>
                         </button>
-                        <button class="o_aichat_btn" title="New conversation" aria-label="New conversation" t-on-click="startNewChat">
-                            <i class="fa fa-plus" aria-hidden="true"/>
+                        <button class="o_aichat_btn" title="New conversation" aria-label="New conversation" t-on-click="this.startNewChat">
+                            <i data-icon="add" class="oi" aria-hidden="true"/>
                         </button>
                         <button class="o_aichat_btn o_aichat_gear"
-                                t-att-class="state.settingsOpen ? 'is-on' : ''"
+                                t-att-class="this.state.settingsOpen ? 'is-on' : ''"
                                 title="Settings" aria-label="Settings"
-                                t-att-aria-expanded="state.settingsOpen ? 'true' : 'false'"
-                                t-on-click="toggleSettings">
-                            <i class="fa fa-cog" aria-hidden="true"/>
+                                t-att-aria-expanded="this.state.settingsOpen ? 'true' : 'false'"
+                                t-on-click="this.toggleSettings">
+                            <i data-icon="settings" class="oi" aria-hidden="true"/>
                         </button>
                         <button class="o_aichat_btn"
-                                t-att-title="state.maximized ? 'Restore' : 'Maximize'"
-                                t-att-aria-label="state.maximized ? 'Restore' : 'Maximize'"
-                                t-on-click="toggleMaximize">
-                            <i t-attf-class="fa {{ state.maximized ? 'fa-compress' : 'fa-expand' }}" aria-hidden="true"/>
+                                t-att-title="this.maximizeLabel"
+                                t-att-aria-label="this.maximizeLabel"
+                                t-on-click="this.toggleMaximize">
+                            <i class="oi" t-att-data-icon="this.state.maximized ? 'fullscreen_exit' : 'fullscreen'" aria-hidden="true"/>
                         </button>
-                        <button class="o_aichat_btn" title="Close" aria-label="Close" t-on-click="closeChat">
-                            <i class="fa fa-times" aria-hidden="true"/>
+                        <button class="o_aichat_btn" title="Close" aria-label="Close" t-on-click="this.closeChat">
+                            <i data-icon="close" class="oi" aria-hidden="true"/>
                         </button>
                     </div>
                 </header>
 
                 <!-- Settings: per-window appearance + behaviour. Just the necessary controls. -->
-                <div t-if="state.settingsOpen" class="o_aichat_settings" role="menu" aria-label="Assistant settings">
+                <div t-if="this.state.settingsOpen" class="o_aichat_settings" role="menu" aria-label="Assistant settings">
                     <div class="o_aichat_set o_aichat_set--stack">
                         <span class="o_aichat_set__label">Theme</span>
                         <div class="o_aichat_themes" role="group" aria-label="Theme">
                             <t t-foreach="['classic','ocean','sunset','studio','terminal']" t-as="th" t-key="th">
-                                <button t-attf-class="o_aichat_chip {{ state.theme === th ? 'is-on' : '' }}"
+                                <button t-attf-class="o_aichat_chip {{ this.state.theme === th ? 'is-on' : '' }}"
                                         t-on-click="() => this.setPref('theme', th)">
                                     <span t-attf-class="o_aichat_chip__dot is-{{ th }}"/>
-                                    <t t-esc="th.charAt(0).toUpperCase() + th.slice(1)"/>
+                                    <t t-out="th.charAt(0).toUpperCase() + th.slice(1)"/>
                                 </button>
                             </t>
                         </div>
@@ -95,85 +96,84 @@
                     <div class="o_aichat_set">
                         <span class="o_aichat_set__label">Appearance</span>
                         <div class="o_aichat_seg" role="group" aria-label="Appearance">
-                            <button t-att-class="!state.dark ? 'is-on' : ''" t-on-click="() => this.setPref('dark', false)">Light</button>
-                            <button t-att-class="state.dark ? 'is-on' : ''" t-on-click="() => this.setPref('dark', true)">Dark</button>
+                            <button t-att-class="!this.state.dark ? 'is-on' : ''" t-on-click="() => this.setPref('dark', false)">Light</button>
+                            <button t-att-class="this.state.dark ? 'is-on' : ''" t-on-click="() => this.setPref('dark', true)">Dark</button>
                         </div>
                     </div>
                     <div class="o_aichat_set">
                         <span class="o_aichat_set__label">Text size</span>
                         <div class="o_aichat_seg o_aichat_seg--size" role="group" aria-label="Text size">
-                            <button t-att-class="state.textSize === 's' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 's')" title="Small"><span style="font-size:11px">A</span></button>
-                            <button t-att-class="state.textSize === 'm' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 'm')" title="Medium"><span style="font-size:13px">A</span></button>
-                            <button t-att-class="state.textSize === 'l' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 'l')" title="Large"><span style="font-size:16px">A</span></button>
+                            <button t-att-class="this.state.textSize === 's' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 's')" title="Small"><span style="font-size:11px">A</span></button>
+                            <button t-att-class="this.state.textSize === 'm' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 'm')" title="Medium"><span style="font-size:13px">A</span></button>
+                            <button t-att-class="this.state.textSize === 'l' ? 'is-on' : ''" t-on-click="() => this.setPref('textSize', 'l')" title="Large"><span style="font-size:16px">A</span></button>
                         </div>
                     </div>
                     <div class="o_aichat_set o_aichat_set--switch">
                         <span class="o_aichat_set__label">Enter sends message</span>
-                        <button t-attf-class="o_aichat_switch {{ state.enterToSend ? 'is-on' : '' }}"
-                                role="switch" t-att-aria-checked="state.enterToSend ? 'true' : 'false'"
+                        <button t-attf-class="o_aichat_switch {{ this.state.enterToSend ? 'is-on' : '' }}"
+                                role="switch" t-att-aria-checked="this.state.enterToSend ? 'true' : 'false'"
                                 aria-label="Enter sends message"
-                                t-on-click="() => this.setPref('enterToSend', !state.enterToSend)">
+                                t-on-click="() => this.setPref('enterToSend', !this.state.enterToSend)">
                             <span class="o_aichat_switch__knob"/>
                         </button>
                     </div>
-                    <div class="o_aichat_set__hint" t-esc="state.enterToSend ? 'Shift+Enter for a new line.' : 'Ctrl/⌘+Enter to send.'"/>
+                    <div class="o_aichat_set__hint" t-out="this.enterHint"/>
                     <div class="o_aichat_set o_aichat_set--switch">
                         <span class="o_aichat_set__label">Share screen context</span>
-                        <button t-attf-class="o_aichat_switch {{ state.shareContext ? 'is-on' : '' }}"
-                                role="switch" t-att-aria-checked="state.shareContext ? 'true' : 'false'"
+                        <button t-attf-class="o_aichat_switch {{ this.state.shareContext ? 'is-on' : '' }}"
+                                role="switch" t-att-aria-checked="this.state.shareContext ? 'true' : 'false'"
                                 aria-label="Share screen context"
-                                t-on-click="() => this.setPref('shareContext', !state.shareContext)">
+                                t-on-click="() => this.setPref('shareContext', !this.state.shareContext)">
                             <span class="o_aichat_switch__knob"/>
                         </button>
                     </div>
                     <div class="o_aichat_set__hint">Lets the assistant see which page or record you're on.</div>
 
                     <div class="o_aichat_set__sep"/>
-                    <button class="o_aichat_set__action" t-on-click="startNewChat">
-                        <i class="fa fa-plus" aria-hidden="true"/><span>New conversation</span>
+                    <button class="o_aichat_set__action" t-on-click="this.startNewChat">
+                        <i data-icon="add" class="oi" aria-hidden="true"/><span>New conversation</span>
                     </button>
-                    <button class="o_aichat_set__action" t-on-click="resetSize">
-                        <i class="fa fa-refresh" aria-hidden="true"/><span>Reset size</span>
+                    <button class="o_aichat_set__action" t-on-click="this.resetSize">
+                        <i data-icon="refresh" class="oi" aria-hidden="true"/><span>Reset size</span>
                     </button>
                 </div>
 
                 <!-- Conversations: full overlay over the transcript. Search, switch, rename, delete. -->
-                <div t-if="state.historyOpen" class="o_aichat_history" aria-label="Conversations">
+                <div t-if="this.state.historyOpen" class="o_aichat_history" aria-label="Conversations">
                     <div class="o_aichat_history__bar">
-                        <i class="fa fa-search" aria-hidden="true"/>
+                        <i data-icon="search" class="oi" aria-hidden="true"/>
                         <input class="o_aichat_history__search" type="text" placeholder="Search conversations…"
-                               t-model="state.historyQuery" aria-label="Search conversations"/>
+                               t-model="this.historyQuery" aria-label="Search conversations"/>
                     </div>
-                    <div t-if="state.historyLoading" class="o_aichat_history__empty">Loading…</div>
-                    <div t-elif="!filteredHistory.length" class="o_aichat_history__empty">
-                        <t t-if="state.historyQuery">No conversations match.</t>
+                    <div t-if="this.state.historyLoading" class="o_aichat_history__empty">Loading…</div>
+                    <div t-elif="!this.filteredHistory.length" class="o_aichat_history__empty">
+                        <t t-if="this.historyQuery()">No conversations match.</t>
                         <t t-else="">No conversations yet.</t>
                     </div>
                     <ul t-else="" class="o_aichat_history__list">
-                        <li t-foreach="filteredHistory" t-as="s" t-key="s.id">
-                            <div t-attf-class="o_aichat_history__item {{ s.id === state.sessionId ? 'is-active' : '' }}"
+                        <li t-foreach="this.filteredHistory" t-as="s" t-key="s.id">
+                            <div t-attf-class="o_aichat_history__item {{ s.id === this.state.sessionId ? 'is-active' : '' }}"
                                  t-on-click="() => this.selectSession(s.id)">
                                 <div class="o_aichat_history__main">
-                                    <input t-if="state.renamingId === s.id"
+                                    <input t-if="this.state.renamingId === s.id"
                                            class="o_aichat_history__rename" type="text"
-                                           t-model="state.renameValue"
+                                           t-model="this.renameValue"
                                            t-on-keydown="(ev) => this.onRenameKeydown(s, ev)"
                                            t-on-blur="() => this.commitRename(s)"
-                                           t-on-click.stop=""
-                                           t-ref="renameInput"/>
-                                    <span t-else="" class="o_aichat_history__title" t-esc="s.title"/>
+                                           t-on-click.stop="() => {}"/>
+                                    <span t-else="" class="o_aichat_history__title" t-out="s.title"/>
                                     <span class="o_aichat_history__meta">
-                                        <t t-esc="relTime(s.last_activity)"/> · <t t-esc="s.message_count"/> msg
+                                        <t t-out="this.relTime(s.last_activity)"/> · <t t-out="s.message_count"/> msg
                                     </span>
                                 </div>
                                 <div class="o_aichat_history__acts">
                                     <button class="o_aichat_btn" title="Rename" aria-label="Rename"
                                             t-on-click="(ev) => this.startRename(s, ev)">
-                                        <i class="fa fa-pencil" aria-hidden="true"/>
+                                        <i data-icon="edit" class="oi" aria-hidden="true"/>
                                     </button>
                                     <button class="o_aichat_btn o_aichat_history__del" title="Delete" aria-label="Delete"
                                             t-on-click="(ev) => this.deleteSession(s.id, ev)">
-                                        <i class="fa fa-trash-o" aria-hidden="true"/>
+                                        <i data-icon="delete" class="oi" aria-hidden="true"/>
                                     </button>
                                 </div>
                             </div>
@@ -181,62 +181,98 @@
                     </ul>
                 </div>
 
-                <div class="o_aichat_log" t-ref="messagesContainer">
+                <div class="o_aichat_log" t-ref="this.messagesContainer">
                     <!-- Empty: hands over real openers instead of a canned greeting. -->
-                    <div t-if="!state.messages.length and !state.isLoading" class="o_aichat_start">
+                    <div t-if="!this.state.messages.length and !this.state.isLoading" class="o_aichat_start">
                         <p class="o_aichat_start__lead">Ask about this database.</p>
                         <p class="o_aichat_start__sub">Records, counts, and changes — in plain language.</p>
                         <ul class="o_aichat_start__list">
-                            <li t-foreach="starters" t-as="s" t-key="s">
+                            <li t-foreach="this.starters" t-as="s" t-key="s">
                                 <button class="o_aichat_start__item" t-on-click="() => this.useStarter(s)">
-                                    <span class="o_aichat_start__caret">›</span><t t-esc="s"/>
+                                    <span class="o_aichat_start__caret">›</span><t t-out="s"/>
                                 </button>
                             </li>
                         </ul>
                     </div>
 
-                    <t t-foreach="state.messages" t-as="msg" t-key="msg_index">
+                    <t t-foreach="this.state.messages" t-as="msg" t-key="msg_index">
                         <div t-attf-class="o_aichat_row {{ msg.role === 'user' ? 'is-user' : 'is-ai' }}">
                             <div t-if="msg.role === 'assistant'" class="o_aichat_avatar" aria-hidden="true">
-                                <i class="fa fa-magic"/>
+                                <i data-icon="wand_stars" class="oi"/>
                             </div>
                             <div class="o_aichat_bubble">
+                                <ul t-if="msg.files?.length" class="o_aichat_message_files">
+                                    <li t-foreach="msg.files" t-as="file" t-key="file_index">
+                                        <i data-icon="attach_file" class="oi" aria-hidden="true"/>
+                                        <span t-out="file"/>
+                                    </li>
+                                </ul>
                                 <div class="o_aichat_prose"><t t-out="msg.content"/></div>
                                 <button t-if="msg.role === 'assistant'" class="o_aichat_msgcopy"
                                         title="Copy message" aria-label="Copy message"
-                                        t-on-click="copyMessage">
-                                    <i class="fa fa-clone" aria-hidden="true"/>
+                                        t-on-click="this.copyMessage">
+                                    <i data-icon="content_copy" class="oi" aria-hidden="true"/>
                                 </button>
                             </div>
                         </div>
                     </t>
 
-                    <div t-if="state.isLoading" class="o_aichat_row is-ai">
-                        <div class="o_aichat_avatar" aria-hidden="true"><i class="fa fa-magic"/></div>
+                    <section t-foreach="this.state.pending" t-as="proposal" t-key="proposal.id" class="o_aichat_proposal">
+                        <strong><t t-out="proposal.label"/> · <t t-out="proposal.model"/> (<t t-out="proposal.count"/>)</strong>
+                        <pre t-out="proposal.preview"/>
+                        <button class="btn btn-primary btn-sm me-2" t-att-disabled="this.state.isLoading"
+                                t-on-click="() => this.decide(proposal.id, true)">Execute</button>
+                        <button class="btn btn-secondary btn-sm" t-att-disabled="this.state.isLoading"
+                                t-on-click="() => this.decide(proposal.id, false)">Decline</button>
+                    </section>
+                    <div t-if="this.state.isLoading" class="o_aichat_row is-ai">
+                        <div class="o_aichat_avatar" aria-hidden="true"><i data-icon="wand_stars" class="oi"/></div>
                         <div class="o_aichat_bubble">
                             <span class="o_aichat_wait" aria-label="Thinking"><i/><i/><i/></span>
                         </div>
                     </div>
 
-                    <div t-if="state.error" class="o_aichat_row is-error" role="alert">
-                        <div class="o_aichat_bubble"><div class="o_aichat_prose"><t t-esc="state.error"/></div></div>
+                    <div t-if="this.state.error" class="o_aichat_row is-error" role="alert">
+                        <div class="o_aichat_bubble"><div class="o_aichat_prose"><t t-out="this.state.error"/></div></div>
                     </div>
                 </div>
 
+                <div t-if="this.files().length" class="o_aichat_uploads">
+                    <ul>
+                        <li t-foreach="this.files()" t-as="file" t-key="file_index">
+                            <span t-att-title="file.name" t-out="file.name"/>
+                            <button type="button" class="o_aichat_remove_file" title="Remove file"
+                                    aria-label="Remove file" t-att-disabled="this.state.isLoading"
+                                    t-on-click="() => this.removeFile(file_index)">
+                                <i data-icon="close" class="oi" aria-hidden="true"/>
+                            </button>
+                        </li>
+                    </ul>
+                    <small>Sending shares the extracted text with your AI provider.</small>
+                </div>
+
                 <div class="o_aichat_ask">
+                    <input type="file" class="d-none o_aichat_file_input" multiple="multiple"
+                           accept=".pdf,.docx,.xlsx,.csv,.txt,.md,.jpg,.jpeg,.png,image/jpeg,image/png" t-ref="this.fileInput"
+                           t-on-change="this.addFiles"/>
+                    <button type="button" class="o_aichat_attach" title="Attach documents"
+                            aria-label="Attach documents" t-att-disabled="this.state.isLoading"
+                            t-on-click="this.chooseFiles">
+                        <i data-icon="attach_file" class="oi" aria-hidden="true"/>
+                    </button>
                     <textarea class="o_aichat_field"
                               placeholder="Ask about this database…"
-                              t-model="state.inputValue"
-                              t-on-keydown="onInputKeydown"
-                              t-att-disabled="state.isLoading"
+                              t-model="this.inputValue"
+                              t-on-keydown="this.onInputKeydown"
+                              t-att-disabled="this.state.isLoading"
                               aria-label="Message"
                               rows="1"/>
                     <button class="o_aichat_send"
-                            t-on-click="sendMessage"
+                            t-on-click="this.sendMessage"
                             aria-label="Send"
-                            t-att-disabled="state.isLoading || !state.inputValue.trim()">
-                        <span t-if="state.isLoading" class="o_aichat_send__spin" aria-hidden="true"/>
-                        <i t-elif="isBubbleTheme" class="fa fa-paper-plane" aria-hidden="true"/>
+                            t-att-disabled="this.state.isLoading || (!this.inputValue().trim() &amp;&amp; !this.files().length)">
+                        <span t-if="this.state.isLoading" class="o_aichat_send__spin" aria-hidden="true"/>
+                        <i t-elif="this.isBubbleTheme" data-icon="send" class="oi" aria-hidden="true"/>
                         <span t-else="" class="o_aichat_send__key" aria-hidden="true">↵</span>
                     </button>
                 </div>
@@ -248,7 +284,7 @@
       The "prompt mark" — two chevrons enclosing a dot. Used by the Studio theme's header.
       currentColor so it is correct on light AND dark chrome.
     -->
-    <t t-name="odoo_ai_chatbot.Mark" owl="1">
+    <t t-name="odoo_ai_chatbot.Mark">
         <svg class="o_aichat_mark" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
             <path d="M6.6 5.4 2.9 10l3.7 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
             <path d="M13.4 5.4 17.1 10l-3.7 4.6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>

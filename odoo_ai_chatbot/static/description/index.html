@@ -8,8 +8,8 @@
       <strong>with your own AI</strong>.
     </p>
     <p style="margin:14px 0 0">
-      <span style="display:inline-block;background:#efe7f3;color:#5b3d6b;border-radius:20px;padding:5px 14px;margin:3px;font-size:14px">Odoo 17 · 18 · 19</span>
-      <span style="display:inline-block;background:#e5f3f1;color:#0e6b63;border-radius:20px;padding:5px 14px;margin:3px;font-size:14px">Community &amp; Enterprise</span>
+      <span style="display:inline-block;background:#efe7f3;color:#5b3d6b;border-radius:20px;padding:5px 14px;margin:3px;font-size:14px">Odoo 20</span>
+      <span style="display:inline-block;background:#e5f3f1;color:#0e6b63;border-radius:20px;padding:5px 14px;margin:3px;font-size:14px">Community</span>
       <span style="display:inline-block;background:#fbeef4;color:#a13a6b;border-radius:20px;padding:5px 14px;margin:3px;font-size:14px">LGPL-3 · Free</span>
     </p>
   </div>
@@ -41,8 +41,8 @@
   <h2 style="color:#5b3d6b;font-size:23px;margin:32px 0 6px">Your choice of AI — including fully local</h2>
   <p style="margin:0 0 16px">
     Bring your own key for <strong>OpenAI</strong>, <strong>Anthropic (Claude)</strong>,
-    <strong>Google Gemini</strong>, any <strong>OpenAI-compatible</strong> endpoint or
-    <strong>Amazon Bedrock</strong> — or point it at a <strong>fully local / self-hosted</strong>
+    any <strong>OpenAI-compatible</strong> endpoint or
+    <strong>Amazon Bedrock</strong> (requires boto3) — or point it at a <strong>fully local / self-hosted</strong>
     server (Ollama, LM Studio, MLX) so your data never leaves your own infrastructure.
   </p>
 
@@ -57,8 +57,8 @@
       </td>
       <td style="width:50%;vertical-align:top;padding:10px 14px;border:1px solid #eceef2">
         <strong>Knows your screen</strong><br/>
-        "Confirm this order", "export these" — it resolves to the record you have open and respects
-        the active list filters.
+        Share the page title and a recognized record ID when needed. Page sharing is off by default.
+        Specify list filters in your request.
       </td>
     </tr>
     <tr>
@@ -109,8 +109,7 @@
   <!-- SETUP -->
   <h2 style="color:#5b3d6b;font-size:23px;margin:36px 0 6px">Setup</h2>
   <p style="margin:0 0 16px">
-    Install the module, open <em>Settings → AI Assistant</em>, pick your provider and paste a key (or
-    point it at your local server). That's it — the assistant appears in the systray, ready to chat.
+    Install the module, open <em>Settings → AI Assistant</em>, choose a provider and a tool-calling model, then enter the endpoint or key. Read-only mode is the default.
   </p>
 
   <div style="text-align:center;color:#8a929c;font-size:14px;border-top:1px solid #eceef2;padding-top:20px;margin-top:36px">

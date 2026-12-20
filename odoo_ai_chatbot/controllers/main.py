@@ -9,11 +9,6 @@ class AIChatbotController(http.Controller):
     The OWL panel talks to the ORM directly (``this.orm.call``) and does not use these
     routes; they are kept for backwards compatibility with existing integrations.
 
-    SECURITY: both routes are ``auth='user'``, which in Odoo includes PORTAL users, and
-    the ACL on ``ai.chat.session`` is not group-scoped. The ``base.group_user`` record
-    rules therefore do NOT constrain a portal account, so any ownership check has to be
-    explicit here (and in ``ai.chatbot.agent.process_message``). Without it, a session id
-    is just an integer to increment.
     """
 
     @staticmethod

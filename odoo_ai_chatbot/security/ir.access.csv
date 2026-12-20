@@ -1,0 +1,5 @@
+id,name,model_id,group_id/id,operation,domain
+access_ai_chat_session,Own conversations,ai.chat.session,base.group_user,crud,"[('user_id', '=', user.id)]"
+access_ai_chat_message,Own messages,ai.chat.message,base.group_user,cru,"[('session_id.user_id', '=', user.id)]"
+access_ai_chatbot_agent,Chat agent,ai.chatbot.agent,base.group_user,r,
+access_ai_pending_action_user,Own proposals,ai.pending.action,base.group_user,r,"[('user_id', '=', user.id), ('session_id.user_id', '=', user.id)]"

@@ -6,12 +6,22 @@
         <field name="inherit_id" ref="base.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//form" position="inside">
-                <app data-string="AI Assistant" string="AI Assistant" name="odoo_ai_chatbot">
+                <app data-string="AI Assistant" string="AI Assistant" name="odoo_ai_chatbot" groups="base.group_system">
+                    <block title="Appearance" name="ai_appearance">
+                        <setting id="ai_header_icon_color_setting" string="Header icon color"
+                                 help="Use the theme color, or choose white for a dark header and dark for a light header. Reload Odoo after saving.">
+                            <field name="ai_header_icon_color"/>
+                        </setting>
+                    </block>
                     <block title="AI Provider" name="ai_provider_setting_container">
                         <setting string="Provider" help="Which AI backend the assistant talks to.">
                             <field name="ai_provider" widget="radio"/>
                         </setting>
 
+                        <setting string="Allow changes after confirmation"
+                                 help="Users must approve each proposed change in the chat. Leave off for read-only access including PDF and CSV downloads.">
+                            <field name="ai_allow_changes"/>
+                        </setting>
                         <setting string="Connection" help="Model, key and endpoint for the selected provider.">
                             <div class="content-group">
                                 <div class="row mt16" invisible="ai_provider == 'bedrock'">

@@ -1,0 +1,3 @@
+# Optional PDF OCR. Native wheels must match the Python version and platform running Odoo.
+pypdfium2==5.15.2
+tesserocr==2.13.0

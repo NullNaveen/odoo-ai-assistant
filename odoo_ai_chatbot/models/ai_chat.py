@@ -1,6 +1,8 @@
 import re
 
-from odoo import models, fields, api
+from odoo import _, models, fields, api
+
+from .res_config_settings import HEADER_ICON_COLOR_PARAM, HEADER_ICON_COLORS
 
 TITLE_MAX = 48
 LEGACY_NAME_RE = re.compile(r"^Chat Session - ")
@@ -12,7 +14,7 @@ class AIChatSession(models.Model):
     _order = 'create_date desc'
 
     name = fields.Char(string="Session Name")
-    user_id = fields.Many2one('res.users', string="User", default=lambda self: self.env.uid)
+    user_id = fields.Many2one('res.users', string="User", default=lambda self: self.env.uid, required=True, index=True)
     message_ids = fields.One2many('ai.chat.message', 'session_id', string="Messages")
     summary = fields.Text(string="Conversation Summary", default="")
 
@@ -35,7 +37,7 @@ class AIChatSession(models.Model):
         if self.name and not LEGACY_NAME_RE.match(self.name):
             return self.name
         first = self.message_ids.filtered(lambda m: m.role == 'user')[:1]
-        return self._title_from_text(first.content) or "New conversation"
+        return self._title_from_text(first.content) or _("New conversation")
 
     def _maybe_autotitle(self, user_text):
         """Set the title from the first user message. Called by the agent on each turn;
@@ -51,15 +53,28 @@ class AIChatSession(models.Model):
     # ------------------------------------------------------------------
     @api.model
     def get_current_session(self):
-        session = self.search([('user_id', '=', self.env.uid)], limit=1, order='create_date desc')
-        if session:
-            return {'session_id': session.id, 'messages': session._message_payload()}
-        return {'session_id': False, 'messages': []}
+        icon_color = self.env['ir.config_parameter'].sudo().get_str(HEADER_ICON_COLOR_PARAM)
+        if icon_color not in dict(HEADER_ICON_COLORS):
+            icon_color = 'theme'
+        session = self.search([('user_id', '=', self.env.uid)], limit=1, order='create_date desc, id desc')
+        return {
+            'session_id': session.id,
+            'messages': session._message_payload() if session else [],
+            'pending': session._pending_payload() if session else [],
+            'header_icon_color': icon_color,
+        }
+
+    def _pending_payload(self):
+        self.ensure_one()
+        return self.env['ai.pending.action']._for_session(self)
 
     def _message_payload(self):
         self.ensure_one()
         return [
-            {'role': msg.role, 'content': msg.content}
+            {
+                'role': msg.role, 'content': msg.content,
+                'files': [document['name'] for document in msg._document_payload()],
+            }
             for msg in self.message_ids.sorted('create_date')
         ]
 
@@ -99,7 +114,8 @@ class AIChatSession(models.Model):
         session = self.browse(session_id).exists()
         if not session or session.user_id.id != self.env.uid:
             return {'session_id': False, 'messages': []}
-        return {'session_id': session.id, 'messages': session._message_payload()}
+        return {'session_id': session.id, 'messages': session._message_payload(),
+                'pending': session._pending_payload()}
 
     @api.model
     def rename_session(self, session_id, name):
@@ -123,7 +139,7 @@ class AIChatSession(models.Model):
 class AIChatMessage(models.Model):
     _name = 'ai.chat.message'
     _description = 'AI Chat Message'
-    _order = 'create_date asc'
+    _order = 'create_date asc, id asc'
 
     session_id = fields.Many2one('ai.chat.session', string="Session", required=True, ondelete='cascade')
     role = fields.Selection([
@@ -132,4 +148,15 @@ class AIChatMessage(models.Model):
         ('system', 'System')
     ], string="Role", required=True)
     content = fields.Html(string="Content", required=True)
+    documents = fields.Json(string="Extracted documents", copy=False)
     is_summarized = fields.Boolean(string="Is Summarized", default=False)
+
+    def _document_payload(self):
+        self.ensure_one()
+        if not isinstance(self.documents, list):
+            return []
+        return [
+            {'name': doc['name'][:180], 'text': doc['text']}
+            for doc in self.documents[:3]
+            if isinstance(doc, dict) and isinstance(doc.get('name'), str) and isinstance(doc.get('text'), str)
+        ]

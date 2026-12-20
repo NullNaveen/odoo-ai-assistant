@@ -6,7 +6,7 @@
 
 **Ask your database anything. Get answers, totals, and actions — with your own AI.**
 
-[![Odoo](https://img.shields.io/badge/Odoo-19-714B67)](#requirements)
+[![Odoo](https://img.shields.io/badge/Odoo-20%20Community-714B67)](#requirements)
 [![License: LGPL-3](https://img.shields.io/badge/License-LGPL--3-0E8C8A)](LICENSE)
 [![LLM](https://img.shields.io/badge/AI-OpenAI%20·%20Claude%20·%20Ollama%20·%20Bedrock-A34E78)](#configure)
 
@@ -16,21 +16,26 @@
 
 An agentic assistant docked in the Odoo backend. It answers questions from your live database in
 plain language — and with your confirmation it creates records, edits them, and runs workflow
-actions. Always as the logged-in user, always within Odoo's access rights.
+actions. Always as the logged-in user, always within Odoo's access rights. This branch targets
+Odoo 20 Community and includes a German interface.
+
+[Changelog](CHANGELOG.md)
 
 ## Highlights
 
 - **Answers from your data** — "How many contacts do we have?", "Show the 5 most recent sale orders."
-- **Knows what's on your screen** — ask "what am I looking at?" or say "confirm this order" and it
-  resolves to the record you have open — including the **active list filters**, so "total these"
-  means the filtered records (privacy toggle in settings).
+- **Knows what's on your screen** — turn on **Share screen context** to share the page title and a
+  recognised record reference. Specify list filters in your request. Screen sharing is off by default.
 - **Exports on request** — "give me these as CSV" produces a downloadable file, respecting your
   access rights.
-- **Schedules follow-ups** — "remind me to call them Friday" creates a real Odoo activity on the
+- **Schedules follow-ups** — "remind me to call them Friday" proposes an Odoo activity on the
   record, assigned to you.
 - **Finds what you mean** — partial or misspelled names resolve to the right record instead of a
   false "not found".
 - **Hands you documents** — "PDF of this invoice" returns the real document as a download.
+- **Reads your uploads** — attach a document with the paperclip and ask questions, compare figures,
+  or prepare an Odoo draft. Local OCR reads scanned PDFs and JPG, JPEG or PNG document photos.
+  [Supported formats and OCR setup](#document-uploads)
 - **Knows a record's story** — "what happened on this order?" reads the chatter: notes, who changed
   what, and open activities.
 - **Totals & reporting** — sums, averages and counts computed in the database with one query
@@ -38,9 +43,8 @@ actions. Always as the logged-in user, always within Odoo's access rights.
 - **Creates & edits** — draft a sales order, update a field, translate a record.
 - **Runs workflow actions** — confirm an order, post an invoice, validate a delivery, cancel, reset
   to draft. Only a curated set of safe buttons (see [Security](#security)).
-- **Asks before acting** — every change is proposed with the exact record count *and a before/after
-  preview*, only runs after you explicitly confirm, and executes exactly the records you approved
-  (capped, drift-proof).
+- **Asks before acting** — review the proposed values, record IDs and a sample of current values
+  where available. Click **Execute** or **Decline** in the chat to decide.
 - **Answers stock questions** — "can we ship 50 now?", "when does more arrive?" — on hand, reserved,
   free to ship, incoming receipts with dates.
 - **Conversation history** — every chat is kept: search, switch, rename and delete past
@@ -72,44 +76,44 @@ actions. Always as the logged-in user, always within Odoo's access rights.
 | `my_activities` | Your open and overdue to-dos |
 | `list_attachments` | Files on a record, with download links |
 | `export_odoo_records` | CSV export with a download link |
-| `schedule_activity` | Follow-up reminder (activity) on a record |
-| `create_odoo_record` | Create a record |
+| `schedule_activity` | Follow-up reminder (activity) on a record *(confirmation required)* |
+| `create_odoo_record` | Create a record *(confirmation required)* |
 | `update_odoo_records` | Update *(confirmation required)* |
 | `update_odoo_record_translations` | Field translations *(confirmation required)* |
 | `delete_odoo_records` | Delete *(confirmation required)* |
 | `run_odoo_action` | Workflow buttons: confirm / post / validate / cancel *(confirmation required)* |
-| `confirm_pending_action` / `cancel_pending_action` | Execute or drop a proposed change |
 
 ## Security
 
-- Every tool runs **as the logged-in user** and passes Odoo's `check_access` — the assistant can
-  never see or touch what that user couldn't.
-- **Code-enforced confirmation gate** — changes are proposed with the affected record count and only
-  execute after the user approves in a *later* message. The model cannot confirm its own proposal
-  in the same turn.
-- **`run_odoo_action` is an allowlist, not "call any method."** Only audited, no-argument workflow
-  buttons (`action_confirm`, `action_post`, `action_cancel`, `action_draft`, `button_validate`, …)
-  are callable — so the assistant can't read secrets, grant access, send mail, or bypass ACLs.
-  The list lives in `METHOD_ALLOWLIST`, one line to extend per deployment.
-- A **model blocklist** keeps writes and actions away from sensitive models (payments, users,
-  mail servers, config parameters, …).
+- The assistant reads and changes business records **as the logged-in user**, subject to Odoo's
+  access rights and record rules. Internal users can access their own conversations.
+- **Read-only by default** for business records. Administrators can enable **Allow changes after
+  confirmation** in Settings. Chat history and exports still work in read-only mode.
+- **Code-enforced confirmation** — proposals are tied to the user, company and conversation, and
+  expire after ten minutes. The chat's **Execute** button is required to run an action.
+- **`run_odoo_action` uses an allowlist** of no-argument workflow buttons (`action_confirm`,
+  `action_post`, `action_cancel`, `action_draft`, `button_validate`, …). The list lives in
+  `METHODS` in [ai_pending_actions.py](odoo_ai_chatbot/models/ai_pending_actions.py).
+- A **model blocklist** protects sensitive models such as users, payment tokens and system
+  parameters.
 
-> Multi-step confirmations are only as reliable as the model driving them. A capable tool-calling
-> model (GPT-4o, Claude, or a strong local model) is recommended for create/update/action flows.
+> Workflows that need additional input in an Odoo wizard are completed in the original Odoo form.
 
 ## Requirements
 
-- Odoo 19 · Python 3.10+
+- Odoo 20 Community · Python 3.12+ · Odoo modules `base` and `web`
+- Features for chatter, inventory and sales use the relevant apps when installed.
 - An AI backend: an OpenAI or Anthropic API key, a local Ollama server, Amazon Bedrock, or any
   OpenAI-compatible endpoint
-- Python packages from [`odoo_ai_chatbot/requirements.txt`](odoo_ai_chatbot/requirements.txt)
+- Python packages from [`odoo_ai_chatbot/requirements.txt`](odoo_ai_chatbot/requirements.txt).
+  Amazon Bedrock additionally needs `boto3` with Converse support.
 
 ## Install
 
 ```bash
 # 1. Clone into your Odoo addons directory
 cd /path/to/your/addons
-git clone https://github.com/NullNaveen/odoo-ai-assistant.git
+git clone --branch 20.0 https://github.com/DenisHoppe/odoo-ai-assistant.git
 
 # 2. Install the Python dependencies (same environment Odoo runs in)
 pip install -r odoo-ai-assistant/odoo_ai_chatbot/requirements.txt
@@ -118,31 +122,73 @@ pip install -r odoo-ai-assistant/odoo_ai_chatbot/requirements.txt
 #    addons_path = ...,/path/to/your/addons/odoo-ai-assistant
 ```
 
-Then in Odoo: **Apps → Update Apps List** → search **AI Assistant** → **Install**.
+In Odoo, use **Apps → Update Apps List**, then search for **AI Assistant** and install it.
 
 > The module's technical name is `odoo_ai_chatbot` — keep that folder name inside the repo.
 
 ## Configure
 
-**Settings → AI Assistant.** Pick a provider, and in most cases fill exactly three fields:
+Open **Settings → AI Assistant**, choose a provider and enter a model that supports tool calls.
 
 | Provider | API Key | Model | Base URL |
 |---|---|---|---|
 | **OpenAI** | your key | `gpt-4o-mini` | — |
 | **Anthropic (Claude)** | your key | `claude-3-5-sonnet-latest` | — |
 | **Ollama** (local, private) | *(optional)* | `qwen3:latest` | `http://localhost:11434` |
-| **OpenAI-compatible** (Groq, OpenRouter, vLLM, LM Studio…) | if required | provider's model id | endpoint URL |
+| **OpenAI-compatible** (Groq, OpenRouter, vLLM, LM Studio…) | if required | provider's model id | API base URL, typically ending in `/v1` |
 | **Amazon Bedrock** | AWS keys | model id | — |
 
-Open the assistant from the **wand icon** in the systray, or the **AI Chatbot** app tile.
+Open the assistant from the **wand icon** in the systray. Administrators can also open the
+**AI Chatbot** app tile to see the sessions available to them.
 
-> Use a **tool-calling capable** model — the assistant relies on function calling for everything it does.
+Set **Header icon color** in **Settings → AI Assistant → Appearance** to use the theme color,
+white or dark. Save and reload Odoo to apply the database-wide setting.
+
+> The OpenAI-compatible provider appends `/chat/completions` to the base URL. For Ollama, enter the
+> server URL and make sure it is reachable from Odoo. In Docker, `localhost` refers to the Odoo container.
+
+## Document uploads
+
+Use the **paperclip** in the chat to attach up to three files. Supported formats are PDF, DOCX,
+XLSX, CSV, UTF-8 text, Markdown, JPG, JPEG and PNG. The limit is 8 MB per file and 12 MB per
+message.
+
+Ask a question with the upload, for example “Compare the line items in these two files”. Sending
+files without a question requests a summary. Recent uploads remain available for follow-up
+questions in the same conversation.
+
+The Odoo server extracts the text and passes it to the configured AI provider. The original files
+and rendered images stay on the Odoo server during processing. The chat history stores the filenames
+and extracted text, and deleting the conversation removes that stored content.
+
+### Optional OCR setup
+
+Install [the optional OCR packages](odoo_ai_chatbot/requirements-ocr.txt) for the Python version
+and platform running Odoo. Download the German (`deu.traineddata`) and English (`eng.traineddata`)
+models and set `TESSDATA_PREFIX` to their directory. [Tesseract language data](https://github.com/tesseract-ocr/tessdata_fast/tree/4.1.0)
+
+For Docker deployments with a persistent read-only add-ons mount, place the optional packages in
+`.odoo_ai_chatbot_ocr/python` and the language models in `.odoo_ai_chatbot_ocr/tessdata`. Put
+`.odoo_ai_chatbot_ocr` alongside the `odoo_ai_chatbot` folder. This setup discovers the language
+files automatically.
+
+OCR reads scanned PDF pages and still images in German and English. Existing text layers are used
+where readable. Still images are limited to 50 megapixels and photo orientation metadata is applied
+when present. Split PDFs that require OCR on more than 20 pages into excerpts.
+
+## Tests
+
+Use a disposable Odoo 20 Community database with this repository on the Odoo add-ons path.
+
+```sh
+odoo -d assistant_test -i odoo_ai_chatbot --test-tags /odoo_ai_chatbot --stop-after-init
+```
 
 ## Credits
 
-Based on the original **AI Chatbot** by [Tarang Kushwaha](https://github.com/tarang7651/odoo_ai_chatbot),
-substantially extended: aggregation, workflow actions, multi-provider support, a code-enforced
-confirmation gate, security hardening, Markdown rendering, and a themed, resizable UI.
+Based on the original **AI Chatbot** by Tarang Kushwaha. NullNaveen added aggregation, workflow
+actions, multi-provider support, a code-enforced confirmation gate, security hardening, Markdown
+rendering, and a themed, resizable UI. [Original add-on](https://github.com/tarang7651/odoo_ai_chatbot) · [Upstream AI Assistant](https://github.com/NullNaveen/odoo-ai-assistant)
 
 ## License
 
